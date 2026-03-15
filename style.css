@@ -1,0 +1,320 @@
+/* ================= Root Variables (الألوان الأساسية) ================= */
+:root {
+    --main-color: #00cfd5;      
+    --bg-dark: #0f172a;         
+    --bg-card: #1e293b;         
+    --text-light: #f8fafc;
+    --text-gray: #94a3b8;
+    --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================= التنسيق العام ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section { padding: 100px 0; }
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--main-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* ================= تأثيرات الظهور ================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= Header & Navigation ================= */
+header {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--main-color); }
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { color: #fff; text-decoration: none; margin-left: 25px; transition: var(--transition); }
+.nav-links li a:hover { color: var(--main-color); }
+
+.menu-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+.btn-hire {
+    background: var(--main-color);
+    color: var(--bg-dark) !important;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-hire:hover {
+    background: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 207, 213, 0.3);
+}
+
+/* ================= Hero Section ================= */
+.hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; justify-content: center; text-align: center;margin-top: 10px;}
+.hero-content { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;text-align: center; }
+.hero-text h1 { font-size: 3.5rem; }
+.hero-text h1 span { color: var(--main-color); }
+.hero-btns { display: flex; gap: 15px; margin-top: 25px;justify-content: center; }
+
+.btn-primary {
+    background: var(--main-color);
+    color: var(--bg-dark);
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 207, 213, 0.3);
+}
+
+.btn-outline {
+    border: 2px solid var(--main-color);
+    color: var(--main-color);
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 207, 213, 0.3);
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    border: 5px solid var(--main-color);
+    animation: morphing 8s infinite ease-in-out;
+}
+
+@keyframes morphing {
+    0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+}
+
+/* ================= About Section ================= */
+.about-content { display: flex; align-items: center; gap: 50px;  }
+.about-photo img {
+    width: 250px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid var(--main-color);
+    box-shadow: 15px 15px 0 var(--main-color);
+}
+
+
+/* ================= Projects Section (تم تعديل المسافات والصور) ================= */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px; /* مسافة متناسقة وضيق قليلاً بين الكروت */
+}
+
+.project-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden; /* يضمن أن الصورة لا تخرج عن الإطار */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--main-color);
+}
+
+/* تنسيق الصورة المطلوب لإصلاح المشكلة */
+.project-card img {
+    width: 100%;
+    height: 200px; /* تحديد ارتفاع ثابت للصورة */
+    object-fit: cover; /* يضمن أن الصورة تملأ المساحة بدون تشويه */
+    transition: var(--transition);
+}
+
+/* تأثير زوم عند مرور الماوس */
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-card h3, .project-card p {
+    padding: 15px 20px;
+}
+
+.project-card p {
+    color: var(--text-gray);
+    padding-top: 0;
+}
+
+/* ================= Grids Generic (Edu, Exp, Services, Testimonials) ================= */
+.education-grid, .experience-grid, .services-grid, .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ضبط مسافات العملاء تحديداً */
+.testimonials-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px; 
+}
+
+.edu-item, .exp-item, .service-card, .testimonial-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.edu-item:hover, .exp-item:hover, .service-card:hover, .testimonial-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 207, 213, 0.3);
+}
+
+.testimonial-card p { font-style: italic; color: var(--text-gray); }
+.linkedin-link { color: var(--main-color); text-decoration: none; font-weight: 600; }
+.linkedin-link:hover {
+    color: #fff ;
+    transform: translateY(-5px);
+}
+
+/* ================= Skills Progress ================= */
+.skill-item { margin-bottom: 20px; }
+.skill-item p { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.progress-bar { background: #334155; height: 10px; border-radius: 10px; overflow: hidden; }
+.progress { background: var(--main-color); height: 100%; border-radius: 10px; }
+
+/* ================= Contact Form & LinkedIn ================= */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: var(--bg-dark);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.contact-form input:focus { border-color: var(--main-color); }
+.contact-form .btn-primary { width: 100%; font-size: 1.1rem; }
+
+.social-link-container { text-align: center; margin-top: 25px; }
+.social-link-container a i { font-size: 2.5rem; color: var(--main-color); transition: var(--transition); }
+.social-link-container a:hover i { transform: scale(1.2) rotate(10deg); color: #fff; }
+
+/* ================= Back to Top (السهم المنسق) ================= */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: var(--main-color);
+    color: var(--bg-dark);
+    border-radius: 50%;
+    display: none; /* يتم التحكم به عبر JS */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 2000;
+    transition: var(--transition);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.back-to-top:hover { background: #fff; transform: translateY(-5px); }
+
+/* ================= Footer ================= */
+footer { text-align: center; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+/* ================= Responsive (للموبايل) ================= */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        padding: 20px;
+        text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li { margin: 15px 0; }
+    .hero-text h1 { font-size: 2.5rem; }
+    .about-photo img { width: 100%; height: auto; }
+    .projects-grid, .testimonials-grid { grid-template-columns: 1fr; }
+}
+
